@@ -1,0 +1,15 @@
+1. Pourquoi utilise-t-on while et non if pour tester capacity == 0 ?
+On utilise while pour vérifier à nouveau si une place est disponible après le réveil d'une voiture. Cela évite qu'une voiture entre lorsque le parking est plein.
+
+2. Que se passe-t-il si plusieurs voitures se réveillent après un notifyAll() alors qu'une seule place s'est libérée ?
+Une seule voiture peut entrer et occuper la place disponible. Les autres voitures retournent en attente grâce à la boucle while.
+
+3. Sur quel objet portent wait() et notifyAll() dans ce TP ?
+Ces méthodes portent sur l'objet courant this, c'est-à-dire l'objet CarPark partagé entre toutes les voitures.
+
+4. Quel est l'impact de la durée de sleep() dans Cars.run() sur le taux d'occupation du parking ?
+Plus la durée de sleep() est longue, plus les voitures restent longtemps dans le parking. Les places se libèrent donc moins rapidement.
+
+5. Comment ce schéma pourrait-il être réutilisé pour modéliser d'autres ressources limitées ?
+On peut utiliser ce mécanisme pour gérer des ressources limitées comme les tables d'un restaurant, les places d'un ascenseur ou les connexions à une base de données. 
+Les threads attendent lorsqu'aucune ressource n'est disponible.

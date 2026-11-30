@@ -1,0 +1,33 @@
+		3. Questions d'analyse avant exécution
+1. Quelle est la valeur initiale de amount ?
+Le solde initial est de 10 000.
+
+2. Que se passe-t-il lors de l'appel c.withdraw(15000) ?
+- Le retrait demandé est de 15 000.
+- Le solde disponible est de 10 000.
+- Le solde est insuffisant, donc le thread attend avec wait().
+
+3. Que se passe-t-il lors de l'appel c.deposit(10000) ?
+- Le dépôt augmente le solde de 10 000.
+- Le nouveau solde devient 20 000.
+- notify() réveille le thread en attente.
+
+4. Sur quel objet portent synchronized, wait() et notify() ?
+Ces trois mécanismes utilisent le même objet : l'instance Customer, représentée par c.
+
+
+
+		8. Questions de réflexion
+1. Que se passe-t-il si le retrait demandé est de 25 000 au lieu de 15 000 ?
+Le thread attend car le solde est insuffisant. Après le dépôt de 10 000, le solde devient 20 000. Comme il reste insuffisant, le thread continue d'attendre grâce à while.
+
+2. Que se passe-t-il si l'ordre d'exécution des threads change ?
+Le dépôt peut être effectué avant le retrait ou inversement. Le résultat dépend de l'ordre d'exécution des threads, mais le mécanisme de synchronisation protège le solde.
+
+3. Pourquoi la méthode withdraw() doit-elle être synchronized ?
+Parce que wait() doit être appelé par un thread qui possède le verrou de l'objet. synchronized permet d'obtenir ce verrou et d'utiliser correctement wait().
+
+4. Quand utilise-t-on notifyAll() au lieu de notify() ?
+- notify() réveille un seul thread en attente.
+- notifyAll() réveille tous les threads en attente.
+On préfère notifyAll() lorsqu'il y a plusieurs threads qui attendent une modification du solde.

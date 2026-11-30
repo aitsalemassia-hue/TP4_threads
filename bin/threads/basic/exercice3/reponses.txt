@@ -1,0 +1,17 @@
+1. Pourquoi l'erreur n'apparaît pas toujours ?
+Parce que l'exécution des threads est aléatoire. L'erreur dépend de leur ordonnancement.
+
+2. Pourquoi operationNulle() peut-elle être dangereuse ?
+Même si solde += s puis solde -= s ne changent théoriquement rien, un autre thread peut intervenir entre les deux opérations et provoquer une incohérence.
+
+3. Pourquoi synchroniser getSolde() ?
+Pour éviter qu'un thread lise une valeur intermédiaire pendant qu'un autre modifie le solde.
+
+4. Avantages et limites :
+- synchronized : simple, automatique et garantit la sécurité des accès concurrents.
+- ReentrantLock : plus flexible (tryLock, timeout), mais nécessite unlock() dans un finally.
+- AtomicInteger : adapté aux opérations atomiques simples, mais insuffisant pour protéger une séquence complète d'opérations.
+
+5. Application à un compte bancaire :
+Ajouter les dépôts, retraits, virements, historiques et plusieurs clients. Protéger les données partagées avec synchronized ou ReentrantLock.
+

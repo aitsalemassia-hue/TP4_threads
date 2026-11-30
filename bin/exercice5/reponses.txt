@@ -1,0 +1,40 @@
+1. Pourquoi utilise-t-on synchronized dans les méthodes de la classe Gare ?
+On utilise synchronized pour protéger l'accès aux données partagées de la gare, notamment trainPresent et capacite.
+
+
+2. Pourquoi utilise-t-on wait() dans la méthode attendreTrain() ?
+
+On utilise wait() pour mettre un passager en attente lorsque le train n'est pas encore arrivé ou lorsqu'il n'y a plus de places disponibles.
+
+
+3. Quelle est la différence entre wait() et Thread.sleep() ?
+- wait() met un thread en attente et libère le verrou qu'il possède sur l'objet.
+- Thread.sleep() suspend temporairement un thread sans libérer les verrous qu'il possède.
+
+4. Pourquoi utilise-t-on notifyAll() au lieu de notify() ?
+
+On utilise notifyAll() pour réveiller tous les passagers qui attendent l'arrivée du train.
+
+Chaque passager réveillé vérifie ensuite la condition dans la boucle while. Seuls les passagers qui trouvent une place disponible peuvent embarquer.
+
+
+5. Pourquoi utilise-t-on while au lieu de if avec wait() ?
+
+On utilise while pour vérifier à nouveau la condition après le réveil du thread.
+La boucle while garantit donc que le passager ne monte que si le train est présent et qu'une place est disponible.
+
+6. Que se passe-t-il si le train possède moins de places que le nombre de passagers ?
+Seul le nombre de passagers correspondant à la capacité du train peut embarquer.
+Les autres passagers restent en attente jusqu'à l'arrivée d'un autre train ou jusqu'à leur interruption.
+
+7. Que se passe-t-il si on supprime synchronized ?
+
+Plusieurs threads pourraient accéder simultanément aux données partagées et les modifier sans protection.
+Cela peut provoquer des problèmes de concurrence, comme une mauvaise gestion du nombre de places disponibles.
+
+8. Quel est le rôle de chaque classe dans cet exercice ?
+
+Gare:Gère l'arrivée du train, les places et l'attente des passagers.
+Passager:Représente un thread qui attend et essaie d'embarquer.
+Train:Représente un thread qui arrive, reste à la gare et repart.
+TestGare:Lance la simulation et crée les threads.
